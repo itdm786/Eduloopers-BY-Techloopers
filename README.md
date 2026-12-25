@@ -2,11 +2,7 @@
 
 **A School Management & Student Information System**
 
-Eduloopers is the TechLoopers-branded and customized distribution of **RosarioSIS**, an open-source Student Information System. It is intended to help schools manage student records, staff information, attendance, grades, scheduling, and day-to-day academic administration through a web-based platform.
-
-> **Project attribution:** Eduloopers is based on RosarioSIS. The original RosarioSIS project and its upstream contributors retain credit for their work. TechLoopers is responsible for this repository's branding, packaging, and any customizations made in this distribution.
-
----
+Eduloopers is a school management platform branded and customized by **TechLoopers**. It helps schools manage student records, staff information, attendance, grades, scheduling, and day-to-day academic administration through a web-based system.
 
 ## About TechLoopers
 
@@ -17,7 +13,7 @@ Eduloopers is the TechLoopers-branded and customized distribution of **RosarioSI
 
 ## About Eduloopers
 
-Eduloopers brings the RosarioSIS school information system under the TechLoopers project identity. The platform is designed for school administrators, teachers, support staff, parents, and students.
+Eduloopers is designed for school administrators, teachers, support staff, parents, and students.
 
 ### Main features
 
@@ -32,29 +28,28 @@ Eduloopers brings the RosarioSIS school information system under the TechLoopers
 - **Calendar:** Keep track of school events, activities, and student assignments.
 - **School setup:** Configure school details, grade levels, marking periods, and daily schedules.
 
-*Feature availability depends on the underlying RosarioSIS version and the customizations included in this repository.*
+*Feature availability depends on the installed version and the customizations included in this repository.*
 
 ## Installation and documentation
 
 Before installing, review the project's installation instructions:
 
 1. Read [INSTALL.md](INSTALL.md).
-2. Review the [RosarioSIS Quick Setup Guide](https://gitlab.com/francoisjacquet/rosariosis/wikis/Quick-Setup-Guide).
+2. Review the [Quick Setup Guide](https://gitlab.com/francoisjacquet/rosariosis/wikis/Quick-Setup-Guide).
 3. Configure the application and database according to the installation documentation.
 
-## Original project and attribution
+## Original project attribution
 
-This distribution is based on **RosarioSIS**.
+This distribution is based on **RosarioSIS**. The original project and its contributors retain their applicable copyright and authorship credit. TechLoopers is responsible for this repository's Eduloopers branding and its own customizations; it does not claim authorship of the upstream software.
 
-- Original project website: https://www.rosariosis.org
-- Original project repository and contribution information: https://gitlab.com/francoisjacquet/rosariosis
-- Original project demo: https://www.rosariosis.org/demo/
+- Original project: https://www.rosariosis.org
+- Original source repository: https://gitlab.com/francoisjacquet/rosariosis
 
-Please retain the original copyright notices, license files, and attribution required by the upstream project.
+Please retain all upstream copyright notices and required attribution.
 
 ## License
 
-RosarioSIS is released under the **GNU General Public License version 2 (GPL-2.0)**. This repository includes the upstream [LICENSE](LICENSE) file. Review that license before redistributing or modifying the software.
+This repository includes the upstream [LICENSE](LICENSE) file and is distributed under the **GNU General Public License version 2 (GPL-2.0)**. Review the license before redistributing or modifying the software.
 
 ---
 
