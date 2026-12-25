@@ -38,18 +38,9 @@ Before installing, review the project's installation instructions:
 2. Review the [Quick Setup Guide](https://gitlab.com/francoisjacquet/rosariosis/wikis/Quick-Setup-Guide).
 3. Configure the application and database according to the installation documentation.
 
-## Original project attribution
-
-This distribution is based on **RosarioSIS**. The original project and its contributors retain their applicable copyright and authorship credit. TechLoopers is responsible for this repository's Eduloopers branding and its own customizations; it does not claim authorship of the upstream software.
-
-- Original project: https://www.rosariosis.org
-- Original source repository: https://gitlab.com/francoisjacquet/rosariosis
-
-Please retain all upstream copyright notices and required attribution.
-
 ## License
 
-This repository includes the upstream [LICENSE](LICENSE) file and is distributed under the **GNU General Public License version 2 (GPL-2.0)**. Review the license before redistributing or modifying the software.
+This repository includes the [LICENSE](LICENSE) file and is distributed under the **GNU General Public License version 2 (GPL-2.0)**. Review the license before redistributing or modifying the software.
 
 ---
 
