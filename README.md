@@ -1,107 +1,62 @@
-RosarioSIS Student Information System
-=====================================
+# Eduloopers – By TechLoopers
 
-[![RosarioSIS logo](http://www.rosariosis.org/wp-content/uploads/2013/02/rosariosis_logo2half.png)](https://www.rosariosis.org)
+**A School Management & Student Information System**
 
-License
--------
+Eduloopers is the TechLoopers-branded and customized distribution of **RosarioSIS**, an open-source Student Information System. It is intended to help schools manage student records, staff information, attendance, grades, scheduling, and day-to-day academic administration through a web-based platform.
 
-RosarioSIS is "free" software released under the [GNU General Public License version 2](LICENSE).
+> **Project attribution:** Eduloopers is based on RosarioSIS. The original RosarioSIS project and its upstream contributors retain credit for their work. TechLoopers is responsible for this repository's branding, packaging, and any customizations made in this distribution.
 
-We welcome your [contributions](https://gitlab.com/francoisjacquet/rosariosis/wikis/Contribute) to the project.
+---
 
+## About TechLoopers
 
-Documentation
--------------
+**TechLoopers** is a digital solutions and software development company working on web applications, business systems, digital platforms, and technology solutions.
 
-For installation directions, please refer to the [INSTALL.md](INSTALL.md) file.
+- Website: https://techloopers.com
+- GitHub repository: https://github.com/itdm786/Eduloopers-BY-Techloopers
 
-You need to read the above documentation prior to attempting any install.
+## About Eduloopers
 
-[Quick Setup Guide](https://gitlab.com/francoisjacquet/rosariosis/wikis/Quick-Setup-Guide)
+Eduloopers brings the RosarioSIS school information system under the TechLoopers project identity. The platform is designed for school administrators, teachers, support staff, parents, and students.
 
+### Main features
 
-Demo
-----
+- **Student information:** Maintain student profiles and important academic and demographic records.
+- **Employee management:** Manage staff information and system access.
+- **Student search:** Find students using grade, schedule, activities, attendance, grades, GPA, and other available criteria.
+- **Gradebook and report cards:** Manage assignments, grading, progress reports, report cards, and transcripts.
+- **Attendance:** Record and review student attendance and generate attendance reports.
+- **Eligibility:** Track academic or activity eligibility using student performance information.
+- **Scheduling:** Create and manage class, group, and individual student schedules.
+- **Course management:** Configure courses, periods, attendance requirements, and other course settings.
+- **Calendar:** Keep track of school events, activities, and student assignments.
+- **School setup:** Configure school details, grade levels, marking periods, and daily schedules.
 
-You can try RosarioSIS and access the [online demonstration](https://www.rosariosis.org/demo/) from the project website.
+*Feature availability depends on the underlying RosarioSIS version and the customizations included in this repository.*
 
+## Installation and documentation
 
-About RosarioSIS
-----------------
+Before installing, review the project's installation instructions:
 
-![RosarioSIS screenshot](http://www.rosariosis.org/wp-content/uploads/2013/06/rosariosis_screenshot.png)
+1. Read [INSTALL.md](INSTALL.md).
+2. Review the [RosarioSIS Quick Setup Guide](https://gitlab.com/francoisjacquet/rosariosis/wikis/Quick-Setup-Guide).
+3. Configure the application and database according to the installation documentation.
 
-RosarioSIS has been designed to address the most important needs of administrators,
-teachers, support staff, parents, students, and clerical personnel. However, it
-also adds many components not typically found in Student Information Systems.
-Consider the following:
+## Original project and attribution
 
-* Student screens that include all the critical information necessary for
-	reports and decision-making can be accessed with a point and click.
-	Several customizable features are also included that allow you to gather
-	data important to your school or district.
+This distribution is based on **RosarioSIS**.
 
-* Employee screens that not only provide quick access to demographic
-	information, but also assign email addresses, admittance to the system,
-	passwords, and more.
+- Original project website: https://www.rosariosis.org
+- Original project repository and contribution information: https://gitlab.com/francoisjacquet/rosariosis
+- Original project demo: https://www.rosariosis.org/demo/
 
-* Students can be searched by not only gender, ethnicity, grade level, etc.,
-	but also by their schedule, activities, absences, eligibility, grades,
-	GPA, and class rank, where appropriate.
+Please retain the original copyright notices, license files, and attribution required by the upstream project.
 
-* A comprehensive grade book that allows teachers to establish grade ranges,
-	weight assignments, track assignments, and issue quarterly and semester
-	grades as well as progress reports. Report card and transcripts are also
-	available.  Furthermore, report cards and transcripts can be configured
-	to display grades for any or all of your schools marking periods on
-	the fly.
+## License
 
-* Attendance can be taken electronically by teachers and submitted to the
-	office almost instantly. Also, office staff can modify attendance
-	reports based on information not available at the time roll was taken.
-	The attendance component further provides report capabilities to
-	identify average daily attendance, to provide daily attendance
-	summaries, and to track attendance each day.
+RosarioSIS is released under the **GNU General Public License version 2 (GPL-2.0)**. This repository includes the upstream [LICENSE](LICENSE) file. Review that license before redistributing or modifying the software.
 
-* Middle grade and high school educators will appreciate the eligibility
-	feature of RosarioSIS. No longer will paper or spreadsheets have to be used
-	to report what students are eligible for athletic or academic
-	activities; instead, the grade book will determine electronically if a
-	student is passing or not. The teacher then merely verifies the
-	information and sends it through the system.
+---
 
-* Scheduler in RosarioSIS allows the scheduling of entire classes or groups as
-	well as the scheduling of a single student. Revisions to a students
-	schedule can be performed quickly.  Scheduling based on a students
-	requests is extremely efficient.  Running the scheduler on an entire
-	high school takes minutes instead of hours.  So, the scheduler can be
-	run several times a day allowing you to scheduler more thoroughly.
-	Also, each time you save a students requests, the scheduler is run
-	under test mode for the student allowing you to resolve conflicts as
-	you have the student in front of you.
-
-* Courses can be added easily to include weights, instructional assignments,
-	and periods. As well, you can determine if each course requires
-	attendance, affects the honor roll and class rank, and/or has any
-	restrictions. Of course, scheduling reports can be generated through
-	this application also.
-
-* A calendar is included that details events, activities and student
-	assignments.
-
-* A school set-up screen is used to establish marking periods, the grade
-	levels in the building, and the number of periods scheduled each day.
-	School demographic information (e.g., name, address, phone numbers,
-	etc.) is entered on this same screen.  Your schools can have any number
-	of marking periods in three tiers.  For instance, a school could use the
-	conventional two semesters, four quarters, four progress periods model,
-	or a school could establish its only system of marking periods with 3
-	semesters, 18 quarters, and 36 progress periods.  Everything is
-	completely customizable.
-
-You will find RosarioSIS to be a full-featured Student Information System that
-facilitates your decision-making, provides data necessary for reports to the
-federal or state governments as well as local boards, and affords convenient
-access to all of the stakeholders in your building or district. And, because it
-is web-based, the system can be logged into from any Internet connection.
+**Eduloopers – By TechLoopers**  
+Website: https://techloopers.com
