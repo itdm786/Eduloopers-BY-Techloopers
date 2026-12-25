@@ -1,8 +1,6 @@
 -- Eduloopers MySQL foundation
+-- Select your hosting database in phpMyAdmin before importing this file.
 -- Requires MySQL 8.0+; use utf8mb4.
-CREATE DATABASE IF NOT EXISTS eduloopers CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE eduloopers;
-
 CREATE TABLE IF NOT EXISTS users (
   id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(160) NOT NULL,
