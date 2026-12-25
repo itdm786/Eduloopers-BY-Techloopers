@@ -1,33 +1,36 @@
-# Eduloopers by TechLoopers — MySQL platform foundation
+# Eduloopers by TechLoopers — PHP + MySQL application
 
-This folder starts a clean PHP 8+ / MySQL 8 foundation alongside the preserved RosarioSIS legacy source. It does not overwrite or silently claim to convert the old PostgreSQL application.
+This folder contains the independent PHP 8+ / MySQL application foundation. The legacy PostgreSQL source is preserved separately and is not automatically converted by this application.
 
-## Stack
-- PHP 8.1+ with PDO MySQL
-- MySQL 8.0+
-- Server-rendered PHP pages
-- Role-based sign-in foundation: admin, teacher, student, parent
+## Requirements
+- PHP 8.1 or newer
+- MySQL 8.0 or compatible MariaDB version
+- PHP extensions: PDO and PDO MySQL
+- HTTPS for production
 
-## Setup
-1. Create a MySQL database and import `database/schema.mysql.sql`.
-2. Configure environment variables on the PHP host:
-   - `DB_HOST`
-   - `DB_PORT` (default 3306)
-   - `DB_NAME`
-   - `DB_USER`
-   - `DB_PASS`
-3. Set the web document root to `platform/public`.
-4. Create the first administrator using PHP's `password_hash()` and insert it into `users`. Never use a shared/default production password.
+## Install on shared hosting
+1. Create a MySQL database and database user in your hosting control panel.
+2. Open that database in phpMyAdmin and import `database/schema.mysql.sql`.
+3. Import `database/seed.sql` into the same selected database for sample classes, subjects, academic year and a welcome notice. No fake student or staff personal records are inserted.
+4. Copy `config/config.local.example.php` to `config/config.local.php` and enter your actual database host, database name, username and password. Keep the private file out of Git.
+5. Set the website document root to `platform/public`. If your host cannot set a document root, ask for a public_html deployment layout that keeps app/config/database files outside the web root.
+6. Visit `/install.php` once to create the first administrator. Use a unique password of at least 12 characters.
+7. Sign in at `/login.php`. The installer blocks itself after the first user is created; remove or restrict install.php after setup as an additional precaution.
 
-Example secure hash generation:
-```bash
-php -r "echo password_hash('CHANGE_THIS_TO_A_LONG_UNIQUE_PASSWORD', PASSWORD_DEFAULT), PHP_EOL;"
-```
+## Current implemented scope
+- PDO MySQL connection and secure local configuration option
+- CSRF-protected login, session regeneration and logout
+- First administrator installer with password hashing
+- Role-aware dashboard and navigation
+- Admin data entry/list pages for students, staff, classes, subjects, attendance, fee invoices, exams and announcements
+- Teacher access to attendance entry and exam schedule viewing
+- Starter academic year, classes, subjects and welcome announcement seed data
 
-Then insert the user with role `admin`, status `active`, and the generated hash.
+## Important limitations
+This is an initial operational MVP, not yet a complete school ERP. Fee payment collection/reconciliation, exam marks and report cards, timetable management, parent-child linking and parent/student self-service portals, password reset, detailed permissions, audit logs, exports, automated tests and production security review remain to be completed. Student and staff accounts created by an administrator receive the initial password entered on the form; communicate credentials securely and require a password-change workflow before broad deployment.
 
-## Current status
-The initial deliverable includes the MySQL schema foundation, PDO connection, CSRF-protected sign-in, session handling, sign-out, and role-specific dashboard navigation cards. The cards are placeholders, not completed CRUD modules. Admissions, attendance entry, fee collection, timetable, gradebook, reports, notifications, audit logs, password reset, and automated tests still need implementation.
+## Database compatibility
+The schema is intended to be imported after selecting the target database in phpMyAdmin. It does not attempt to create a database with a hard-coded name, so prefixed shared-hosting database names are supported.
 
-## Legacy compatibility and licensing
-The original RosarioSIS files are preserved in the repository and are PostgreSQL-specific. They are not made MySQL-compatible by this starter. Review the upstream GPL-2.0 license and attribution obligations before distributing a combined derivative.
+## Licensing
+Review the repository's GPL-2.0 license and applicable upstream copyright obligations before redistribution.
