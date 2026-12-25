@@ -13,21 +13,23 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
     verify_csrf();
     try {
         if ($module==='students' && $user['role']==='admin') {
+            if (strlen(field('password')) < 12) throw new RuntimeException('Initial password must contain at least 12 characters.');
             $db->beginTransaction();
             $q=$db->prepare("INSERT INTO users(name,username,email,password_hash,role,status) VALUES(?,?,?,?,'student','active')");
-            $q->execute([field('name'),field('username'),field('email')?:null,password_hash(bin2hex(random_bytes(16)),PASSWORD_DEFAULT)]);
+            $q->execute([field('name'),field('username'),field('email')?:null,password_hash(field('password'),PASSWORD_DEFAULT)]);
             $uid=(int)$db->lastInsertId();
             $q=$db->prepare('INSERT INTO students(user_id,admission_no,class_id,date_of_birth,guardian_name,guardian_phone,address) VALUES(?,?,?,?,?,?,?)');
             $q->execute([$uid,field('admission_no'),field('class_id')?:null,field('date_of_birth')?:null,field('guardian_name')?:null,field('guardian_phone')?:null,field('address')?:null]);
-            $db->commit(); $success='Student record created. A password reset workflow is not yet enabled; set credentials securely before giving portal access.';
+            $db->commit(); $success='Student record and initial login created.';
         } elseif ($module==='staff' && $user['role']==='admin') {
+            if (strlen(field('password')) < 12) throw new RuntimeException('Initial password must contain at least 12 characters.');
             $db->beginTransaction();
             $q=$db->prepare("INSERT INTO users(name,username,email,password_hash,role,status) VALUES(?,?,?,?,'teacher','active')");
             $q->execute([field('name'),field('username'),field('email')?:null,password_hash(bin2hex(random_bytes(16)),PASSWORD_DEFAULT)]);
             $uid=(int)$db->lastInsertId();
             $q=$db->prepare('INSERT INTO staff(user_id,employee_no,designation,phone) VALUES(?,?,?,?)');
             $q->execute([$uid,field('employee_no'),field('designation')?:null,field('phone')?:null]);
-            $db->commit(); $success='Staff record created. Login credential provisioning must be completed before portal access.';
+            $db->commit(); $success='Staff record and initial login created.';
         } elseif ($module==='classes' && $user['role']==='admin') {
             $q=$db->prepare('INSERT INTO classes(name,section,room) VALUES(?,?,?)'); $q->execute([field('name'),field('section')?:null,field('room')?:null]); $success='Class added.';
         } elseif ($module==='subjects' && $user['role']==='admin') {
@@ -52,8 +54,8 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
 $classes=$db->query('SELECT id,name,section FROM classes ORDER BY name,section')->fetchAll();
 $students=$db->query('SELECT s.id,s.admission_no,u.name FROM students s JOIN users u ON u.id=s.user_id ORDER BY u.name')->fetchAll();
 $forms = [
-'students'=>['title'=>'Students','desc'=>'Admissions and student records','fields'=>[['name','Full name','text',true],['username','Portal username','text',true],['email','Email','email',false],['admission_no','Admission number','text',true],['class_id','Class','select',false],['date_of_birth','Date of birth','date',false],['guardian_name','Guardian name','text',false],['guardian_phone','Guardian phone','text',false],['address','Address','text',false]]],
-'staff'=>['title'=>'Staff & Teachers','desc'=>'Employee directory','fields'=>[['name','Full name','text',true],['username','Portal username','text',true],['email','Email','email',false],['employee_no','Employee number','text',true],['designation','Designation','text',false],['phone','Phone','text',false]]],
+'students'=>['title'=>'Students','desc'=>'Admissions and student records','fields'=>[['name','Full name','text',true],['username','Portal username','text',true],['email','Email','email',false],['password','Initial password (min 12 characters)','password',true],['admission_no','Admission number','text',true],['class_id','Class','select',false],['date_of_birth','Date of birth','date',false],['guardian_name','Guardian name','text',false],['guardian_phone','Guardian phone','text',false],['address','Address','text',false]]],
+'staff'=>['title'=>'Staff & Teachers','desc'=>'Employee directory','fields'=>[['name','Full name','text',true],['username','Portal username','text',true],['email','Email','email',false],['password','Initial password (min 12 characters)','password',true],['employee_no','Employee number','text',true],['designation','Designation','text',false],['phone','Phone','text',false]]],
 'classes'=>['title'=>'Classes','desc'=>'Class and section setup','fields'=>[['name','Class name','text',true],['section','Section','text',false],['room','Room','text',false]]],
 'subjects'=>['title'=>'Subjects','desc'=>'Subject catalogue','fields'=>[['name','Subject name','text',true],['code','Subject code','text',false]]],
 'attendance'=>['title'=>'Attendance','desc'=>'Daily student attendance','fields'=>[['student_id','Student','select_student',true],['class_id','Class','select',false],['attendance_date','Date','date',true],['status','Status','attendance',true],['remarks','Remarks','text',false]]],
